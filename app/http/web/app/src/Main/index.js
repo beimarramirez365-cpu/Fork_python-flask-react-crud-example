@@ -11,8 +11,8 @@ class Main extends Component {
   constructor(props) {
     super(props);
     this.oktaAuth = new OktaAuth({
-      issuer: 'https://{yourOktaDomain}/oauth2/default',
-      clientId: '{clientId}',
+      issuer: 'https://dev-123456.okta.com/oauth2/default',
+      clientId: 'TU_CLIENT_ID',
       redirectUri: window.location.origin + '/callback'
     });
     this.restoreOriginalUri = async (_oktaAuth, originalUri) => {

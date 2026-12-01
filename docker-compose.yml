@@ -1,10 +1,36 @@
-version: '3'
 services:
-  mongo:
-    image: mongo
-    restart: always
+  backend:
+    build:
+      context: .
+      dockerfile: app/http/api/Dockerfile
+    container_name: crud_backend
     ports:
-     - "27017:27017"
+      - "4433:4433"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: mongo_user
-      MONGO_INITDB_ROOT_PASSWORD: mongo_secret
+      MONGO_URL: mongodb://mongo:27017/
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./app/http/web/app
+      dockerfile: Dockerfile
+    container_name: crud_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:4.4
+    container_name: crud_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
